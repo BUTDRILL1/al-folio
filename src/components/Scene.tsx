@@ -1,7 +1,7 @@
 'use client';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import { useMemo, useRef, useEffect } from 'react';
+import { useMemo, useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { generatePositions } from '@/lib/particles';
 import { PerformanceMonitor } from '@react-three/drei';
@@ -66,6 +66,7 @@ void main() {
 export default function Scene() {
   const pointsRef = useRef<THREE.Points>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const [hovered, setHovered] = useState(false);
   const { viewport } = useThree();
   
   const isMobile = viewport.width < 768; // Or use window.innerWidth in useEffect
@@ -109,8 +110,35 @@ export default function Scene() {
     }
   });
 
+  useEffect(() => {
+    document.body.style.cursor = hovered ? 'pointer' : 'auto';
+  }, [hovered]);
+
+  const scrollToProj = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      // Need to slightly offset because of sticky headers or layout
+      const y = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
   return (
     <group>
+      {/* Invisible hit targets for Neural Net stage (approx uProgress == 2.0) */}
+      <mesh position={[-3, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-BUTLER')}>
+        <sphereGeometry args={[1.5]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-ConBot')}>
+        <sphereGeometry args={[1.5]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh position={[3, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-CURA')}>
+        <sphereGeometry args={[1.5]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
       <PerformanceMonitor onDecline={() => {
         if (pointsRef.current) {
           // Fallback to lower particle count on decline
