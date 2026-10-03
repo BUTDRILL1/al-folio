@@ -9,6 +9,7 @@ import { PerformanceMonitor } from '@react-three/drei';
 const vertexShader = `
 uniform float uProgress;
 uniform float uTime;
+uniform float uDpr;
 
 attribute vec3 pos0;
 attribute vec3 pos1;
@@ -42,10 +43,12 @@ void main() {
   
   vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
   gl_Position = projectionMatrix * mvPosition;
-  gl_PointSize = (10.0 / -mvPosition.z);
   
-  // Base color
-  vColor = vec3(0.23, 0.51, 0.96); // #3b82f6
+  // Dramatically increase point size and account for pixel ratio
+  gl_PointSize = (50.0 / -mvPosition.z) * uDpr;
+  
+  // Base color - made brighter and whiter to pop against dark blue bg
+  vColor = vec3(0.5, 0.75, 1.0); // Brighter accent blue
 }
 `;
 
@@ -57,9 +60,10 @@ void main() {
   float ll = length(xy);
   if(ll > 0.5) discard;
   
-  // Soft circle
+  // Soft circle with higher base opacity
   float alpha = (0.5 - ll) * 2.0;
-  gl_FragColor = vec4(vColor, alpha * 0.6);
+  // Increase opacity multiplier from 0.6 to 1.0 to make it much brighter
+  gl_FragColor = vec4(vColor, alpha);
 }
 `;
 
@@ -67,6 +71,7 @@ export default function Scene() {
   const pointsRef = useRef<THREE.Points>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const [hovered, setHovered] = useState(false);
+  const [stage, setStage] = useState(0);
   const { viewport } = useThree();
   
   const isMobile = viewport.width < 768; // Or use window.innerWidth in useEffect
@@ -91,6 +96,7 @@ export default function Scene() {
   const uniforms = useMemo(() => ({
     uProgress: { value: 0 },
     uTime: { value: 0 },
+    uDpr: { value: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 2) : 1 },
   }), []);
 
   useEffect(() => {
@@ -105,7 +111,15 @@ export default function Scene() {
       // Read uProgress from global state or a dataset attribute to avoid React re-renders
       const progressAttr = document.documentElement.dataset.scrollProgress;
       if (progressAttr) {
-        materialRef.current.uniforms.uProgress.value = parseFloat(progressAttr);
+        const p = parseFloat(progressAttr);
+        materialRef.current.uniforms.uProgress.value = p;
+        
+        // Update local stage state for conditionally rendering interactive meshes (like neural net hit targets)
+        // Only update if it crosses the threshold to avoid constant React re-renders
+        const newStage = Math.round(p);
+        if (newStage !== stage) {
+          setStage(newStage);
+        }
       }
     }
   });
@@ -125,19 +139,23 @@ export default function Scene() {
 
   return (
     <group>
-      {/* Invisible hit targets for Neural Net stage (approx uProgress == 2.0) */}
-      <mesh position={[-3, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-BUTLER')}>
-        <sphereGeometry args={[1.5]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-      <mesh position={[0, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-ConBot')}>
-        <sphereGeometry args={[1.5]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-      <mesh position={[3, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-CURA')}>
-        <sphereGeometry args={[1.5]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
+      {/* Invisible hit targets for Neural Net stage (only when stage == 2) */}
+      {stage === 2 && (
+        <>
+          <mesh position={[-2.5, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-BUTLER')}>
+            <sphereGeometry args={[1.5]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+          <mesh position={[0, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-ConBot')}>
+            <sphereGeometry args={[1.5]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+          <mesh position={[2.5, 0, 0]} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={() => scrollToProj('proj-CURA')}>
+            <sphereGeometry args={[1.5]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+        </>
+      )}
 
       <PerformanceMonitor onDecline={() => {
         if (pointsRef.current) {

@@ -21,24 +21,58 @@ export default function Page() {
   const contactRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // We want to map scroll to uProgress (0 to 4)
-    // 0: Hero (PC)
-    // 1: Explode (between Hero and Exp)
-    // 2: Exp (Neural Net)
-    // 3: Proj (Flow)
-    // 4: Skills/Contact (Split)
+    // Shared state for the 3D progress
+    const state = { p: 0 };
     
-    // Create a ScrollTrigger that scrubs through an object
-    
+    const updateProgress = () => {
+      document.documentElement.dataset.scrollProgress = state.p.toString();
+      
+      // Development debug indicator
+      const debugEl = document.getElementById('debug-progress');
+      if (debugEl) {
+        let name = 'PC';
+        if (state.p > 0.5) name = 'EXPLOSION';
+        if (state.p > 1.5) name = 'NETWORK';
+        if (state.p > 2.5) name = 'FLOW';
+        if (state.p > 3.5) name = 'CLUSTERS';
+        debugEl.innerText = `${name}\n${state.p.toFixed(2)}`;
+      }
+    };
+
+    // Hero: PC (0.0) -> Explode (1.0) -> Neural Net (2.0)
     ScrollTrigger.create({
-      trigger: containerRef.current,
+      trigger: heroRef.current,
       start: 'top top',
+      end: 'bottom center',
+      scrub: true,
+      onUpdate: (self) => {
+        state.p = self.progress * 2.0;
+        updateProgress();
+      }
+    });
+
+    // Two Column (Exp/Proj): Neural Net (2.0) -> Flow (3.0)
+    ScrollTrigger.create({
+      trigger: expRef.current?.parentElement, // The wrapper of the two columns
+      start: 'top center',
+      end: 'bottom center',
+      scrub: true,
+      onUpdate: (self) => {
+        state.p = 2.0 + self.progress;
+        updateProgress();
+      }
+    });
+
+    // Skills to Contact: Flow (3.0) -> Clusters (4.0)
+    ScrollTrigger.create({
+      trigger: skillsRef.current,
+      start: 'top center',
+      endTrigger: contactRef.current,
       end: 'bottom bottom',
       scrub: true,
       onUpdate: (self) => {
-        // self.progress goes from 0 to 1 over the whole page
-        const p = self.progress * 4.0;
-        document.documentElement.dataset.scrollProgress = p.toString();
+        state.p = 3.0 + self.progress;
+        updateProgress();
       }
     });
 
@@ -51,6 +85,14 @@ export default function Page() {
     <div ref={containerRef} className="relative min-h-screen">
       <ThreeCanvas />
       
+      {/* Dev Debug Indicator */}
+      {process.env.NODE_ENV === 'development' && (
+        <div id="debug-progress" className="fixed top-4 left-4 z-[100] bg-black/80 text-green-400 font-mono text-xs p-2 rounded whitespace-pre">
+          PC
+          0.00
+        </div>
+      )}
+      
       <div className="content-scrim pb-32">
         <nav className="fixed top-0 w-full p-6 flex justify-end gap-6 z-50">
           <a href="#hero" className="hover:text-accent focus-visible:text-accent transition-colors">Home</a>
@@ -62,13 +104,15 @@ export default function Page() {
 
         <main className="max-w-6xl mx-auto px-6 pt-32">
           {/* HERO */}
-          <section id="hero" ref={heroRef} className="min-h-[80vh] flex flex-col justify-center" aria-labelledby="hero-title">
-            <h1 id="hero-title" className="text-5xl md:text-7xl font-bold mb-4">{content.hero.name}</h1>
-            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl">{content.hero.tagline}</p>
-            <p className="text-lg text-gray-400 mb-12 max-w-3xl">{content.summary}</p>
-            <div className="flex gap-4">
-              <a href="/resume" className="px-6 py-3 bg-accent text-white rounded font-medium hover:bg-blue-600 focus-visible:bg-blue-600 transition-colors">Resume</a>
-              <a href="#contact" className="px-6 py-3 border border-gray-600 rounded hover:border-gray-400 focus-visible:border-gray-400 transition-colors">Contact</a>
+          <section id="hero" ref={heroRef} className="min-h-[150vh] relative" aria-labelledby="hero-title">
+            <div className="sticky top-[30vh] max-w-2xl">
+              <h1 id="hero-title" className="text-5xl md:text-7xl font-bold mb-4">{content.hero.name}</h1>
+              <p className="text-xl md:text-2xl text-gray-300 mb-8">{content.hero.tagline}</p>
+              <p className="text-lg text-gray-400 mb-12">{content.summary}</p>
+              <div className="flex gap-4">
+                <a href="/resume" className="px-6 py-3 bg-accent text-white rounded font-medium hover:bg-blue-600 focus-visible:bg-blue-600 transition-colors">Resume</a>
+                <a href="#contact" className="px-6 py-3 border border-gray-600 rounded hover:border-gray-400 focus-visible:border-gray-400 transition-colors">Contact</a>
+              </div>
             </div>
           </section>
 
