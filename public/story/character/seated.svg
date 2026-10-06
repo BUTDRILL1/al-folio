@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420" width="240" height="420">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2638"/>
+      <stop offset="0.55" stop-color="#080d16"/>
+      <stop offset="1" stop-color="#02050a"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26364b"/>
+      <stop offset="0.55" stop-color="#121b2a"/>
+      <stop offset="1" stop-color="#080e18"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34455c"/>
+      <stop offset="0.5" stop-color="#202e42"/>
+      <stop offset="1" stop-color="#101927"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#dce5ee"/>
+      <stop offset="1" stop-color="#8fa4b8"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <g shape-rendering="crispEdges">
+    <path d="M72 70h6v145h-6z" fill="#18bfff" opacity=".08"/>
+      <!-- back of head -->
+      <path d="M88 49h8V40h12v-6h30v5h10v8h7v42h-8v13h-9v8H96v-8h-8V91h-6V60h6z" fill="url(#hair)"/>
+      <path d="M96 47h9v-7h30v6h11v13h-11v-7h-18v6h-13v11h-8z" fill="#263348"/>
+      <path d="M88 57h4v29h-4zM145 52h4v20h-4z" fill="#27c9ff" opacity=".65"/>
+      <!-- hoodie back -->
+      <path d="M83 108h67l17 17v82l-17 14H90l-16-14v-82z" fill="url(#hoodie)"/>
+      <path d="M91 118h51v87H91z" fill="#172436"/>
+      <path d="M96 110h43v15h-8v9h-27v-9h-8z" fill="#0c1420"/>
+      <path d="M75 119h5v58h-5zM151 116h5v49h-5z" fill="#24c8ff" opacity=".55"/>
+      <!-- arms extending to keyboard -->
+      <path d="M69 124h18v52h25v16H88v-8H69z" fill="url(#hoodie)"/>
+      <path d="M106 175h16v17h-16z" fill="#d99570"/>
+      <path d="M150 124h18v52h-25v16h-18v-17h25z" fill="url(#hoodie)"/>
+      <path d="M118 175h16v17h-16z" fill="#d99570"/>
+      <!-- seated legs -->
+      <path d="M88 202h31v29H88v64H68v-18h7v-46h13z" fill="url(#pants)"/>
+      <path d="M121 202h31v29h-8v46h8v18h-31v-17h8v-48h-8z" fill="url(#pants)"/>
+      <path d="M65 295h39v17H63v-8z" fill="url(#shoe)"/>
+      <path d="M139 295h40v17h-41v-8z" fill="url(#shoe)"/>
+      <!-- back clothing folds -->
+      <path d="M101 142h8v46h-8zM132 140h8v38h-8zM95 196h12v8H95z" fill="#3b5069" opacity=".55"/>
+    
+  </g>
+</svg>

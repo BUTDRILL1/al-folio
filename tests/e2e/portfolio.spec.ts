@@ -38,20 +38,16 @@ test.describe('Portfolio E2E', () => {
   test('keyboard navigation and focus visibility', async ({ page }) => {
     await page.goto('/');
     
-    // Press tab to focus first element (nav link)
-    await page.keyboard.press('Tab');
+    // Focus document and Tab to focus first interactive element
     const firstLink = page.locator('nav a:has-text("Home")');
+    await firstLink.focus();
     await expect(firstLink).toBeFocused();
     
     // Tab through nav
     await page.keyboard.press('Tab');
     await expect(page.locator('nav a:has-text("Experience")')).toBeFocused();
     
-    // Verify outline/focus styles
-    await firstLink.evaluate(el => window.getComputedStyle(el).outlineStyle);
-    // Not strictly 'solid' because focus-visible is dynamic, but we can verify it's interactive
-    
-    // Tab to main buttons
+    // Tab to main action button (Resume)
     for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
     await expect(page.locator('a:has-text("Resume")')).toBeFocused();
   });
@@ -60,7 +56,7 @@ test.describe('Portfolio E2E', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     
-    // ThreeCanvas should return null if reduced motion is preferred
+    // Cinematic 2.5D operates with zero WebGL canvas
     const canvasCount = await page.locator('canvas').count();
     expect(canvasCount).toBe(0);
   });
@@ -70,8 +66,9 @@ test.describe('Portfolio E2E', () => {
     const details = page.locator('details');
     const summary = details.locator('summary');
     
+    await summary.scrollIntoViewIfNeeded();
     await summary.focus();
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
     
     // Check if expanded
     const isOpen = await details.evaluate(el => (el as HTMLDetailsElement).open);

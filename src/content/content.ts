@@ -46,7 +46,7 @@ export const content: Content = {
     tagline: "Data Scientist & AI Engineer | Production RAG + Agentic AI (Healthcare)",
   },
   summary:
-    "Data Scientist and AI/ML Engineer with hands-on experience across the analytics lifecycle, from data pipelines and statistical analysis to model development and GenAI deployment in the healthcare industry.",
+    "Data Scientist and AI/ML Engineer with hands-on experience across the analytics lifecycle. Skilled in building LLM data pipelines, deploying production-grade GenAI platforms, and communicating complex technical findings to business stakeholders and translating data into strategic recommendations.",
   experience: [
     {
       company: "TheDecisionLabs Consulting Pvt Ltd",
@@ -54,28 +54,28 @@ export const content: Content = {
       duration: "Jul 2025 - Present",
       location: "Remote, Noida",
       description:
-        "Architected and deployed a production-grade RAG + Agentic AI platform serving healthcare enterprise clients across Malaysia and UAE; built LLM-powered data pipelines using vector databases over large volumes of unstructured data; implemented multi-tenant data isolation for multiple hospitals and medicare centers; acted as primary technical liaison between product, engineering and business, using interactive Tableau dashboards.",
+        "Architected and deployed a production-grade RAG + Agentic AI platform for healthcare clients across Malaysia and UAE. Built LLM-powered data pipelines using vector databases for unstructured client data. Applied prompt engineering and statistical techniques using Python and R to optimize Agentic AI workflows and improve customer engagement efficiency. Implemented multi-tenant data isolation and translated data findings to non-technical stakeholders via Tableau.",
     },
     {
       company: "MedTourEasy",
       role: "Data Analytics Trainee",
       duration: "Jun 2025 - Jul 2025",
       description:
-        "End-to-end analytics pipeline on a live dataset (cleaning, EDA, statistics with Pandas/NumPy/Matplotlib); SQL and R querying, data mining, Tableau reports.",
+        "Executed end-to-end analytics pipeline on live industry datasets including data cleaning, EDA, and statistical analysis. Queried structured data using SQL and R, surfacing actionable business insights and translating findings into visual recommendations using Tableau.",
     },
     {
       company: "Legitt AI",
       role: "Software Development Engineer Intern",
       duration: "Jun 2024 - Jul 2024",
       description:
-        "Full-stack apps with React and Flask; RESTful APIs with SQL-backed backends.",
+        "Built full-stack web applications using React and Python Flask. Designed RESTful APIs integrating frontends with SQL-backed backend services. Collaborated cross-functionally on debugging, feature development, and production deployment to improve application scalability.",
     },
     {
       company: "Legitt AI",
       role: "Machine Learning Intern",
       duration: "Jun 2023 - Jul 2023",
       description:
-        "End-to-end BERT pipeline for legal contract analysis on the CUAD dataset (80,000+ annotated clauses), fine-tuned with PyTorch; reduced manual contract review time by ~60%.",
+        "Built an end-to-end ML pipeline for legal contract analysis using BERT on the CUAD dataset (80,000+ clauses), fine-tuned with PyTorch. Achieved automated clause extraction, risk identification, and structured summary generation, reducing manual contract review time by ~60%.",
     },
   ],
   projects: {
@@ -83,35 +83,52 @@ export const content: Content = {
       {
         name: "BUTLER",
         description:
-          "Multi-provider agentic AI system with 4 LLM backends (NVIDIA NIM, Gemini, Claude, Ollama), custom tool-calling registry, persistent memory and conversation management on Supabase (PostgreSQL), stateless serverless API on Vercel, Telegram integration and a custom iOS voice interface on Siri Shortcuts, vision-language image queries, cron-based reminders, hands-free multi-turn voice loop using on-device dictation and TTS.",
+          "Multi-provider agentic AI system with 4 LLM backends (NVIDIA NIM, Gemini, Claude, Ollama), custom tool-calling registry, and Supabase (PostgreSQL) conversation management. Stateless serverless API on Vercel with Telegram integration and hands-free iOS voice loop (on-device dictation/TTS). Multimodal vision-language capabilities with cron-based reminder scheduling.",
       },
       {
         name: "ConBot",
         description:
-          "Offline, privacy-first Python CLI file converter orchestrating ffmpeg, pandoc, LibreOffice and pandas; interactive TUI driven by a stack-based state machine; smart conversion routing (multi-sheet Excel fan-out, Markdown-to-PDF engine chaining, video remuxing with metadata stripping); packaged with pipx.",
+          "Privacy-first offline Python CLI application orchestrating ffmpeg, pandoc, LibreOffice, and pandas for universal file conversion. Interactive TUI powered by a stack-based state machine, enabling smart routing like Excel fan-outs, Markdown-to-PDF chaining, and video remuxing.",
       },
       {
         name: "CURA",
         description:
-          "Contract Understanding & Risk Analysis: RoBERTa fine-tuned on 13,000+ contract pages for clause extraction and risk identification, 78% accuracy; custom NLP data models and evaluation pipelines.",
+          "Contract Understanding & Risk Analysis (Legal-tech): Fine-tuned RoBERTa on 13,000+ contract pages for automated legal clause extraction and risk identification. Achieved 78% accuracy with custom NLP data models and end-to-end evaluation pipelines.",
       },
     ],
     more: [
       {
         name: "Food Waste Management System",
         description:
-          "Full-stack, SQL analytics, EDA dashboards, PostgreSQL.",
+          "Full-stack data application with SQL analytics and EDA dashboards. Designed and queried PostgreSQL databases for real-time visualization, extracting trends to support data-driven operational decisions.",
       },
       {
         name: "Python ML Applications Suite",
         description:
-          "Face expression detection, hand recognition, stock price analysis with TensorFlow/computer vision.",
+          "Developed Face Expression Detection, Hand Recognition, and Stock Price Analysis tools using TensorFlow, showcasing applied ML across computer vision and time-series domains.",
       },
     ],
   },
   skills: [
     {
-      category: "LLMs & Agents",
+      category: "Languages",
+      items: ["Python", "SQL", "JavaScript", "Java", "PHP", "R"],
+    },
+    {
+      category: "ML & DL",
+      items: [
+        "Scikit-learn",
+        "TensorFlow",
+        "PyTorch",
+        "BERT",
+        "RoBERTa",
+        "Transformers",
+        "Decision Trees",
+        "Fine Tuning",
+      ],
+    },
+    {
+      category: "GenAI & LLMs",
       items: [
         "LangChain",
         "RAG",
@@ -124,51 +141,51 @@ export const content: Content = {
       ],
     },
     {
-      category: "ML & DL",
+      category: "Data Science",
       items: [
-        "PyTorch",
-        "TensorFlow",
-        "Scikit-learn",
-        "BERT",
-        "RoBERTa",
-        "Transformers",
-        "Fine Tuning",
-      ],
-    },
-    {
-      category: "Data",
-      items: [
-        "Python",
-        "SQL",
-        "R",
-        "Pandas",
-        "NumPy",
-        "Tableau",
-        "PowerBI",
         "ETL",
         "EDA",
-      ],
-    },
-    {
-      category: "Backend & Cloud",
-      items: [
-        "Flask",
-        "Spring Boot",
-        "React",
-        "REST APIs",
-        "Docker (familiar)",
-        "AWS (learning)",
-        "Git",
+        "Statistical Modelling",
+        "Data Mining",
+        "Hypothesis Testing",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Tableau",
+        "PowerBI",
+        "Streamlit",
       ],
     },
     {
       category: "Vector & DB",
       items: [
+        "Vector Databases",
+        "Embedding Models",
         "Pinecone",
         "PostgreSQL",
         "MySQL",
         "SQL Server",
-        "Vector Databases",
+      ],
+    },
+    {
+      category: "MLOps & Cloud",
+      items: [
+        "MLflow (conceptual)",
+        "Git",
+        "REST APIs",
+        "Flask",
+        "Docker (familiar)",
+        "AWS (learning)",
+      ],
+    },
+    {
+      category: "Frameworks",
+      items: [
+        "React",
+        "React Native",
+        "Spring Boot",
+        "Streamlit",
       ],
     },
   ],
@@ -178,6 +195,7 @@ export const content: Content = {
     "Google Data Analytics Professional Certificate (Google, Coursera)",
     "Full Stack Development PHP & MySQL (IIT Roorkee)",
     "FinTech Payment Gateway & QR Code (Udemy)",
+    "Foundation of Data Science: K-Means Clustering in Python",
   ],
   education: {
     degree: "B.Tech, Computer Science",
