@@ -70,7 +70,7 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
           {POSES.map((pose) => (
             <Image
               key={pose}
-              src={`/story/character/${pose}.svg`}
+              src={`/story/character/${pose}.svg?v=2`}
               alt=""
               fill
               unoptimized

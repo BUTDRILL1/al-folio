@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { content } from '@/content/content';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,6 +22,7 @@ const CinematicStage = dynamic(() => import('@/components/story/CinematicStage')
 const absTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
 
 export default function Page() {
+  const [showContactBanner, setShowContactBanner] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -185,6 +186,10 @@ export default function Page() {
                 </a>
                 <a
                   href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="px-6 py-3.5 border border-gray-500 bg-gray-900/70 text-gray-100 rounded-lg font-medium hover:border-gray-300 hover:text-white transition-colors"
                 >
                   Contact Me
@@ -372,24 +377,42 @@ export default function Page() {
           </div>
 
           {/* ============== 5. CONTACT (converge on exit socket) (progress 4 -> 5) ============== */}
-          <section id="contact" className="mt-40 text-center lg:text-left" aria-labelledby="contact-title">
-            <div className="max-w-xl mx-auto lg:mx-0 story-card p-8 sm:p-10 rounded-2xl border border-cyan-500/30">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-5">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                CHANNEL OPEN
-              </div>
+          
+          <section id="contact" className="mt-72 lg:mt-[28rem] text-center lg:text-left relative mb-20 w-full" aria-labelledby="contact-title">
+            <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start w-full mx-auto max-w-[1300px] px-4 lg:px-12 gap-8">
+            
+            {/* Ultra-transparent Glassmorphism Card (Left - Let's Connect) */}
+            <div className="max-w-md w-full lg:w-[45%] lg:mx-0 liquid-glass-card p-8 sm:p-10 rounded-[2rem] relative z-10 overflow-hidden group
+              bg-transparent lg:mt-35 lg:-ml-12
+              border border-white/[0.03]
+              shadow-[0_4px_24px_rgba(0,0,0,0.2)]"
+              style={{
+                backdropFilter: 'blur(2px)',
+                WebkitBackdropFilter: 'blur(2px)',
+              }}
+            >
+              <div className="border-beam" aria-hidden="true" />
+              <div className="relative z-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/30 border border-white/10 text-cyan-200 text-xs font-mono mb-5 shadow-inner">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  CHANNEL OPEN
+                </div>
               <h2 id="contact-title" className="text-4xl sm:text-5xl font-bold text-white mb-5">
                 Let&apos;s Connect
               </h2>
               <p className="text-gray-200 mb-8 text-base leading-relaxed">
                 I&apos;m always open to discussing new opportunities, AI/ML engineering pipelines, production RAG systems, or innovative technology projects.
               </p>
-              <a
-                href={`mailto:${content.contact.email}`}
-                className="inline-block px-8 py-4 bg-blue-600 text-white rounded-xl font-bold text-base hover:bg-blue-500 focus-visible:bg-blue-500 shadow-xl shadow-blue-600/30 transition-all mb-6 break-all"
+              <button
+                onClick={() => setShowContactBanner(true)}
+                className="group/btn inline-flex items-center gap-3 px-8 py-4 bg-white/[0.05] hover:bg-white/[0.1] text-white rounded-[1.25rem] font-bold text-base border-t border-l border-white/20 shadow-[0_8px_16px_rgba(0,0,0,0.4)] transition-all mb-6 pointer-events-auto"
+                style={{ backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
               >
-                Send Message ({content.contact.email})
-              </a>
+                Hell Yeah!!
+                <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
               <div className="flex justify-center lg:justify-start gap-8 mt-2">
                 {process.env.NEXT_PUBLIC_GITHUB_URL && (
                   <a
@@ -412,11 +435,51 @@ export default function Page() {
                   </a>
                 )}
               </div>
+              </div>
+            </div>
+
+            {/* Right Side Banner */}
+            {showContactBanner && (
+              <div className="max-w-sm w-full sm:w-[45%] liquid-glass-card p-8 sm:p-10 rounded-[2rem] relative z-10 overflow-hidden group
+                bg-transparent lg:mt-45 lg:mr-40
+                border border-white/[0.03]
+                shadow-[0_4px_24px_rgba(0,0,0,0.2)] animate-fade-in-up mt-10"
+                style={{
+                  backdropFilter: 'blur(2px)',
+                  WebkitBackdropFilter: 'blur(2px)',
+                }}
+              >
+                <div className="border-beam" aria-hidden="true" />
+                <div className="relative z-10 text-left">
+                  <h3 className="text-xl font-bold text-white mb-2">Mail</h3>
+                  <div className="flex items-center gap-4 text-gray-200 mb-6 border-b border-white/10 pb-4">
+                    <span>amil.lal2003@gmail.com</span>
+                    <button onClick={() => navigator.clipboard.writeText('amil.lal2003@gmail.com')} className="ml-auto hover:text-cyan-400 transition-colors" title="Copy">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                    <a href="mailto:amil.lal2003@gmail.com" className="hover:text-cyan-400 transition-colors" title="Mail">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    </a>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mb-2">Phone No.</h3>
+                  <div className="flex items-center gap-4 text-gray-200">
+                    <span>+91 99110 01971</span>
+                    <button onClick={() => navigator.clipboard.writeText('+919911001971')} className="ml-auto hover:text-cyan-400 transition-colors" title="Copy">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                    <a href="tel:+919911001971" className="hover:text-cyan-400 transition-colors" title="Call">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
             </div>
           </section>
         </main>
 
-        <footer className="mt-32 text-center text-gray-400 text-xs">
+        <footer className="mt-20 text-center text-gray-400 text-xs">
           <p>
             Basic visit analytics collected respectfully. <a href="/privacy" className="underline hover:text-gray-200">Privacy Policy</a>
           </p>

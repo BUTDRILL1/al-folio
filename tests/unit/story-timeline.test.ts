@@ -30,8 +30,11 @@ describe('Story Timeline Logic', () => {
     expect(enterPose.pose).toBe('walk-1');
     expect(enterPose.cx).toBeGreaterThan(0.60);
 
-    const walkPose = getCharacterState(0.5, 0.9);
-    expect(walkPose.pose).toBe('walk-2');
+    const walkPose = getCharacterState(0.25, 0.9);
+    expect(walkPose.pose).toBe('walk-1');
+
+    const sitPose = getCharacterState(0.5, 0.9);
+    expect(sitPose.pose).toBe('sit');
 
     const seatedPose = getCharacterState(1.0, 0.9);
     expect(seatedPose.pose).toBe('seated');

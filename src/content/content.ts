@@ -158,11 +158,9 @@ export const content: Content = {
       ],
     },
     {
-      category: "Vector & DB",
+      category: "Database",
       items: [
-        "Vector Databases",
         "Embedding Models",
-        "Pinecone",
         "PostgreSQL",
         "MySQL",
         "SQL Server",
