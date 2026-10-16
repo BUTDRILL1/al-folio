@@ -27,13 +27,33 @@ export async function trackVisit(req: NextRequest): Promise<void> {
       return;
     }
 
+    // Route allowlist: only track legitimate pages and download endpoint
+    const validPaths = ['/', '/resume', '/privacy', '/resume/download'];
+    if (!validPaths.includes(req.nextUrl.pathname)) return;
+
     if (req.headers.get('dnt') === '1' || req.headers.get('sec-gpc') === '1') return;
     if (req.method === 'OPTIONS' || req.method === 'HEAD') return;
-    if (req.headers.get('x-middleware-prefetch') || req.headers.get('sec-purpose') === 'prefetch') return;
+    
+    // Drop all prefetch variants (Chrome, Next.js, standard headers)
+    const purpose = req.headers.get('purpose') || '';
+    const secPurpose = req.headers.get('sec-purpose') || '';
+    if (
+      purpose.toLowerCase().includes('prefetch') ||
+      secPurpose.toLowerCase().includes('prefetch') ||
+      req.headers.get('next-router-prefetch') === '1' ||
+      req.headers.get('x-middleware-prefetch') ||
+      req.nextUrl.searchParams.has('_rsc')
+    ) {
+      return;
+    }
 
-    const uaString = req.headers.get('user-agent') || 'unknown';
+    const uaString = req.headers.get('user-agent') || '';
+    if (!uaString && process.env.TRACK_BOTS !== 'true') return;
+
     const parsedUa = userAgent(req);
-    const bot = parsedUa.isBot || /bot|crawler|spider|crawling|googlebot|bingbot|yandexbot|slurp|duckduckbot/i.test(uaString);
+    const bot =
+      parsedUa.isBot ||
+      /bot|crawler|spider|crawling|googlebot|bingbot|yandexbot|slurp|duckduckbot|headless|vercel/i.test(uaString);
     
     if (bot && process.env.TRACK_BOTS !== 'true') return;
 

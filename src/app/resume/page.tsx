@@ -70,6 +70,12 @@ export default function ResumePage() {
   const [matchCount, setMatchCount] = useState<number>(0);
   const [activeMatchIndex, setActiveMatchIndex] = useState<number>(0);
 
+  const handleDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== 'undefined' && window.location.search) {
+      e.currentTarget.href = `/resume/download${window.location.search}`;
+    }
+  };
+
   const loading = !pdfDoc && !error;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -451,8 +457,8 @@ export default function ResumePage() {
         {/* Right: Actions */}
         <div className="flex items-center gap-3">
           <a
-            href="/resume.pdf"
-            download="Amil_Lal_Resume.pdf"
+            href="/resume/download"
+            onClick={handleDownloadClick}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all hover:shadow-[0_0_25px_rgba(37,99,235,0.6)]"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -576,8 +582,8 @@ export default function ResumePage() {
               <div className="p-8 text-center">
                 <p className="text-gray-300 mb-4">Your browser does not support embedded PDF preview.</p>
                 <a
-                  href="/resume.pdf"
-                  download="Amil_Lal_Resume.pdf"
+                  href="/resume/download"
+                  onClick={handleDownloadClick}
                   className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium inline-block"
                 >
                   Download PDF Directly

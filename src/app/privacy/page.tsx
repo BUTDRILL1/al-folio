@@ -12,16 +12,15 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-3 text-white">Collected Data</h2>
           <p className="mb-3">We do not store your raw IP address. Instead, we store a truncated one-way hash (HMAC-SHA256) of your IP address and the current UTC date. This means the visitor hash rotates daily and cannot be traced back to your original IP.</p>
-          <p className="mb-2">The following fields are collected on visits:</p>
+          <p className="mb-2">The following fields are collected on visits and resume downloads:</p>
           <ul className="list-disc list-inside space-y-1 ml-4 text-sm text-gray-300">
-            <li><strong>timestamp</strong>: When the visit occurred</li>
+            <li><strong>timestamp</strong>: When the visit or download occurred</li>
             <li><strong>visitorId</strong>: A daily-rotating, anonymized hash of your IP</li>
-            <li><strong>path</strong>: The page visited</li>
-            <li><strong>referrer</strong>: The referring hostname (e.g., google.com)</li>
+            <li><strong>path</strong>: The page visited or download requested (e.g., <code>/</code>, <code>/resume</code>, <code>/resume/download</code>)</li>
+            <li><strong>referrer</strong>: The referring external hostname (e.g., google.com)</li>
             <li><strong>country</strong>, <strong>city</strong>, <strong>region</strong>: Approximate location based on Vercel headers</li>
-            <li><strong>userAgent</strong>: Your browser and operating system details</li>
-            <li><strong>bot</strong>: Whether the visit was identified as a bot</li>
-            <li><strong>recruiterId</strong>: An anonymized campaign identifier, if accessed via a special link</li>
+            <li><strong>browser</strong>, <strong>os</strong>, <strong>device</strong>: Anonymized device and user-agent category</li>
+            <li><strong>recruiterId</strong>: An anonymized campaign identifier, if accessed via a special recruiter link</li>
           </ul>
         </section>
 
