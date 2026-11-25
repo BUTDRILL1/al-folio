@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
 
@@ -58,6 +58,13 @@ declare global {
   }
 }
 
+const RECRUITER_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const emptySubscribe = () => () => {};
+const getRecruiterSnapshot = () => {
+  const r = new URLSearchParams(window.location.search).get('r')?.toLowerCase() ?? null;
+  return r && RECRUITER_ID_RE.test(r) ? r : null;
+};
+
 export default function ResumePage() {
   const [pdfDoc, setPdfDoc] = useState<PdfDocument | null>(null);
   const [numPages, setNumPages] = useState<number>(0);
@@ -70,11 +77,10 @@ export default function ResumePage() {
   const [matchCount, setMatchCount] = useState<number>(0);
   const [activeMatchIndex, setActiveMatchIndex] = useState<number>(0);
 
-  const handleDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window !== 'undefined' && window.location.search) {
-      e.currentTarget.href = `/resume/download${window.location.search}`;
-    }
-  };
+  const recruiterParam = useSyncExternalStore(emptySubscribe, getRecruiterSnapshot, () => null);
+  const downloadHref = recruiterParam
+    ? `/resume/download?r=${encodeURIComponent(recruiterParam)}`
+    : '/resume/download';
 
   const loading = !pdfDoc && !error;
 
@@ -457,8 +463,7 @@ export default function ResumePage() {
         {/* Right: Actions */}
         <div className="flex items-center gap-3">
           <a
-            href="/resume/download"
-            onClick={handleDownloadClick}
+            href={downloadHref}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all hover:shadow-[0_0_25px_rgba(37,99,235,0.6)]"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -582,8 +587,7 @@ export default function ResumePage() {
               <div className="p-8 text-center">
                 <p className="text-gray-300 mb-4">Your browser does not support embedded PDF preview.</p>
                 <a
-                  href="/resume/download"
-                  onClick={handleDownloadClick}
+                  href={downloadHref}
                   className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium inline-block"
                 >
                   Download PDF Directly

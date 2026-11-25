@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useSyncExternalStore } from 'react';
 import { content } from '@/content/content';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,9 +20,16 @@ const CinematicStage = dynamic(() => import('@/components/story/CinematicStage')
 });
 
 const absTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
+const RECRUITER_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const emptySubscribe = () => () => {};
+const getRecruiterSnapshot = () => {
+  const r = new URLSearchParams(window.location.search).get('r')?.toLowerCase() ?? null;
+  return r && RECRUITER_ID_RE.test(r) ? r : null;
+};
 
 export default function Page() {
   const [showContactBanner, setShowContactBanner] = useState(false);
+  const recruiterParam = useSyncExternalStore(emptySubscribe, getRecruiterSnapshot, () => null);
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -179,7 +186,7 @@ export default function Page() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <a
-                  href="/resume"
+                  href={recruiterParam ? `/resume?r=${encodeURIComponent(recruiterParam)}` : '/resume'}
                   className="px-6 py-3.5 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-500 focus-visible:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all"
                 >
                   View Resume

@@ -75,7 +75,10 @@ export async function trackVisit(req: NextRequest): Promise<void> {
     const referrer = req.headers.get('referer');
     if (referrer) {
       try {
-        referrerHostname = new URL(referrer).hostname;
+        const parsedHost = new URL(referrer).hostname;
+        if (parsedHost !== req.nextUrl.hostname) {
+          referrerHostname = parsedHost;
+        }
       } catch {
         referrerHostname = referrer;
       }
@@ -85,6 +88,14 @@ export async function trackVisit(req: NextRequest): Promise<void> {
     const city = req.headers.get('x-vercel-ip-city') ? decodeURIComponent(req.headers.get('x-vercel-ip-city') as string) : '';
     const region = req.headers.get('x-vercel-ip-country-region') || '';
 
+    const device =
+      parsedUa.device.type ||
+      (parsedUa.device.vendor
+        ? `${parsedUa.device.vendor}${parsedUa.device.model ? ` ${parsedUa.device.model}` : ''}`
+        : parsedUa.os.name || parsedUa.browser.name
+          ? 'desktop'
+          : 'unknown');
+
     const payload: WebhookPayload = {
       secret: process.env.TRACK_WEBHOOK_SECRET,
       visitor_id,
@@ -93,7 +104,7 @@ export async function trackVisit(req: NextRequest): Promise<void> {
       city,
       browser: parsedUa.browser.name || 'unknown',
       os: parsedUa.os.name || 'unknown',
-      device: parsedUa.device.type || (parsedUa.device.vendor ? `${parsedUa.device.vendor} ${parsedUa.device.model}` : 'unknown'),
+      device,
       referrer: referrerHostname,
       path: req.nextUrl.pathname,
       recruiter_id: recruiterId
@@ -103,19 +114,31 @@ export async function trackVisit(req: NextRequest): Promise<void> {
     if (webhookUrl) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000);
-      
-      const response = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      
-      if (!response.ok) {
-        console.warn(`Webhook failed: ${response.status}`);
+
+      try {
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          console.warn(`Webhook failed: ${response.status}`);
+        } else {
+          try {
+            const result = (await response.json()) as { ok?: boolean; error?: string };
+            if (result && result.ok === false) {
+              console.warn(`Webhook rejected payload: ${result.error || 'unknown error'}`);
+            }
+          } catch {
+            // Non-JSON 2xx response; ignore
+          }
+        }
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
   } catch (error) {
