@@ -42,3 +42,6 @@ next-env.d.ts
 
 # lighthouse
 .lighthouse/
+playwright-report/
+test-results/
+lighthouse.json

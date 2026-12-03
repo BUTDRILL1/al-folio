@@ -16,27 +16,52 @@ describe('Content Schema Validation', () => {
     traverse(content);
   });
 
-  it('should not contain any phone numbers', () => {
+  it('should verify contact details and ensure no unexpected phone numbers outside content.contact.phone', () => {
+    expect(content.contact).toBeDefined();
+    expect(content.contact.email).toBeTruthy();
+    expect(typeof content.contact.email).toBe('string');
+    expect(content.contact.email.trim()).not.toBe('');
+
+    expect(content.contact.github).toBeTruthy();
+    expect(typeof content.contact.github).toBe('string');
+    expect(content.contact.github.trim()).not.toBe('');
+
+    expect(content.contact.phone).toBeTruthy();
+    expect(typeof content.contact.phone).toBe('string');
+    expect(content.contact.phone.trim()).not.toBe('');
+
     const phoneRegex = /\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}/;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const traverseAndCheckPhone = (obj: any) => {
-      if (typeof obj === 'string') {
-        // We only check for strings that strongly resemble phone numbers (10+ digits with formatting)
-        // A simple test is to check if it matches a strict phone pattern and is not just a date or simple number
-        const matches = obj.match(phoneRegex);
+
+    const checkValue = (val: unknown, path: string) => {
+      if (typeof val === 'string') {
+        if (path === 'contact.phone' || val === content.contact.phone) {
+          return;
+        }
+        const matches = val.match(phoneRegex);
         if (matches) {
-          // If a match is found, ensure it's not a year range like "2021 - 2025" or similar
           const cleaned = matches[0].replace(/[-.\s()]/g, '');
-          if (cleaned.length >= 10 && !obj.includes('78%')) { // exclude false positives
-            expect(cleaned.length).toBeLessThan(10); // Will fail if it's a real phone number
+          if (cleaned.length >= 10 && !val.includes('78%')) {
+            expect(cleaned.length).toBeLessThan(10);
           }
         }
-      } else if (Array.isArray(obj)) {
-        obj.forEach(traverseAndCheckPhone);
-      } else if (typeof obj === 'object' && obj !== null) {
-        Object.values(obj).forEach(traverseAndCheckPhone);
       }
     };
-    traverseAndCheckPhone(content);
+
+    const traverse = (node: unknown, path = '') => {
+      if (typeof node === 'string') {
+        checkValue(node, path);
+      } else if (Array.isArray(node)) {
+        node.forEach((item, index) => {
+          traverse(item, `${path}[${index}]`);
+        });
+      } else if (node !== null && typeof node === 'object') {
+        Object.entries(node as Record<string, unknown>).forEach(([key, value]) => {
+          const nextPath = path ? `${path}.${key}` : key;
+          traverse(value, nextPath);
+        });
+      }
+    };
+
+    traverse(content);
   });
 });

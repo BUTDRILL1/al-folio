@@ -13,11 +13,15 @@
 
 const SPREADSHEET_ID = '1RskGqHR0RZGgqn3CgMrmPv5gTjz4BjgJFScqy_ZfSRw';
 const VISITORS_SHEET_NAME = 'Visitors';
+const FEEDBACK_SHEET_NAME = 'Feedback';
 const OUTREACH_SHEET_NAME = 'Sheet1';
 
 const EXPECTED_VISITOR_HEADERS = [
   'timestamp', 'visitor_id', 'country', 'region', 'city',
   'browser', 'os', 'device', 'referrer', 'path', 'recruiter_id'
+];
+const EXPECTED_FEEDBACK_HEADERS = [
+  'timestamp', 'name', 'company', 'role', 'email', 'rating', 'path'
 ];
 
 const MAX_FIELD_LENGTH = 500;
@@ -67,6 +71,39 @@ function doPost(e) {
 
     if (body.secret !== webhookSecret) {
       return jsonResponse({ ok: false, error: 'Unauthorized' });
+    }
+
+    if (body.type === 'feedback') {
+      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      let fbSheet = ss.getSheetByName(FEEDBACK_SHEET_NAME);
+      if (!fbSheet) {
+        fbSheet = ss.insertSheet(FEEDBACK_SHEET_NAME);
+        fbSheet.getRange(1, 1, 1, EXPECTED_FEEDBACK_HEADERS.length).setValues([EXPECTED_FEEDBACK_HEADERS]);
+        fbSheet.getRange(1, 1, 1, EXPECTED_FEEDBACK_HEADERS.length).setFontWeight('bold');
+      }
+
+      const ratingNum = Number(body.rating);
+      const ratingVal = Number.isFinite(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? Math.round(ratingNum) : '';
+
+      const fbRow = [
+        new Date(),
+        clean(body.name),
+        clean(body.company),
+        clean(body.role),
+        clean(body.email),
+        ratingVal,
+        clean(body.path)
+      ];
+
+      const fbLock = LockService.getScriptLock();
+      fbLock.waitLock(10000);
+      try {
+        fbSheet.appendRow(fbRow);
+      } finally {
+        fbLock.releaseLock();
+      }
+
+      return jsonResponse({ ok: true, sheet: FEEDBACK_SHEET_NAME });
     }
 
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITORS_SHEET_NAME);

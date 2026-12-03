@@ -49,7 +49,7 @@ test.describe('Portfolio E2E', () => {
     
     // Tab to main action button (Resume)
     for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
-    await expect(page.locator('a:has-text("Resume")')).toBeFocused();
+    await expect(page.locator('a:has-text("Resume")').first()).toBeFocused();
   });
 
   test('reduced-motion shows fallback and no canvas', async ({ page }) => {

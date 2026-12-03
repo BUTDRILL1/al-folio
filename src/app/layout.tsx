@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { DeferredFeedback } from '@/components/portfolio/DeferredFeedback';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,7 +25,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <DeferredFeedback />
+      </body>
     </html>
   );
 }

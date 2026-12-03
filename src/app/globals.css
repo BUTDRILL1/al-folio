@@ -1,18 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #05080f;
-  --color-foreground: #e8eaf0;
-  --color-accent: #3b82f6;
-  --color-wire-green: #22c55e;
-  --color-wire-red: #ef4444;
-  --color-wire-amber: #f5a524;
+  --color-background: #070a10;
+  --color-foreground: #f4f4f5;
+  --color-accent: #f6c77a;
 }
 
 :root {
-  --background: #05080f;
-  --foreground: #e8eaf0;
-  --accent: #3b82f6;
+  --background: #070a10;
+  --foreground: #f4f4f5;
+  --accent: #f6c77a;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -21,16 +18,22 @@
   }
 }
 
-html, body {
+html,
+body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-space-grotesk), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-space-grotesk), sans-serif;
 }
 
@@ -38,147 +41,67 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
-/*
- * The room must stay visible, so there is NO full-page tint or blur.
- * Only a faint edge gradient; readability comes from per-card surfaces.
- */
-.content-scrim {
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 8, 15, 0.35) 0%,
-    rgba(5, 8, 15, 0) 12%,
-    rgba(5, 8, 15, 0) 88%,
-    rgba(5, 8, 15, 0.55) 100%
-  );
-  min-height: 100vh;
-}
-
-/* Content surfaces embedded in the scene: opaque enough to read, light blur only. */
-.story-card {
-  background: rgba(7, 11, 19, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  transition: border-color 0.6s ease, box-shadow 0.6s ease, background 0.3s ease;
-}
-
-.story-card:hover {
-  background: rgba(10, 15, 26, 0.84);
-}
-
-.hero-card {
-  background: rgba(5, 9, 17, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-
-/* ------------------------------------------------------------------ */
-/* Sections light up when their wire arrives (flags set by page.tsx)   */
-/* ------------------------------------------------------------------ */
-html[data-wire-exp='1'] #experience .story-card {
-  border-color: rgba(239, 68, 68, 0.55);
-  box-shadow: 0 0 26px -10px rgba(239, 68, 68, 0.6);
-}
-html[data-wire-proj='1'] #projects .story-card {
-  border-color: rgba(34, 197, 94, 0.55);
-  box-shadow: 0 0 26px -10px rgba(34, 197, 94, 0.6);
-}
-html[data-wire-certs='1'] #certifications.story-card {
-  border-color: rgba(239, 68, 68, 0.55);
-  box-shadow: 0 0 26px -10px rgba(239, 68, 68, 0.6);
-}
-html[data-wire-edu='1'] #education.story-card {
-  border-color: rgba(34, 197, 94, 0.55);
-  box-shadow: 0 0 26px -10px rgba(34, 197, 94, 0.6);
-}
-
-/* Skills: dim and low until the bulb ignites, then rise into the warm light. */
-#skills .skill-reveal {
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.9s ease,
-    box-shadow 0.9s ease;
-  transition-delay: calc(var(--i, 0) * 90ms);
-}
-html[data-bulb='1'] #skills .skill-reveal {
-  border-color: rgba(255, 190, 110, 0.5);
-  box-shadow: 0 0 36px -10px rgba(255, 180, 90, 0.45);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-story-ready='1'][data-bulb='0'] #skills .skill-reveal {
-    opacity: 0.18;
-    transform: translateY(20px) scale(0.985);
+@keyframes isle-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
   }
 }
-/* Reduced motion: everything is simply shown, already lit. */
-@media (prefers-reduced-motion: reduce) {
-  #experience .story-card { border-color: rgba(239, 68, 68, 0.45); }
-  #projects .story-card { border-color: rgba(34, 197, 94, 0.45); }
-  #certifications.story-card { border-color: rgba(239, 68, 68, 0.45); }
-  #education.story-card { border-color: rgba(34, 197, 94, 0.45); }
-  #skills .skill-reveal { border-color: rgba(255, 190, 110, 0.45); transition: none; }
-}
 
-/* ------------------------------------------------------------------ */
-/* Electrical animation                                                */
-/* ------------------------------------------------------------------ */
-@keyframes wire-pulse {
-  to { stroke-dashoffset: -0.12; }
-}
-.wire-pulse {
-  stroke-dasharray: 0.012 0.108;
-  animation: wire-pulse 1.1s linear infinite;
-}
-
-@keyframes wire-shiver {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(1px, -0.7px); }
-  50%  { transform: translate(-0.8px, 0.6px); }
-  75%  { transform: translate(0.6px, 0.8px); }
-  100% { transform: translate(0, 0); }
-}
-.wire-shiver { animation: wire-shiver 0.2s linear infinite; }
-
-@keyframes wire-sway {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(0.9px); }
-}
-.wire-idle { animation: wire-sway 3.4s ease-in-out infinite; }
-
-@keyframes terminal-ring {
-  0%   { opacity: 0.7; transform: scale(1); }
-  100% { opacity: 0;   transform: scale(1.5); }
-}
-.terminal-ring {
-  transform-box: fill-box;
+.animate-isle-blink {
+  animation: isle-blink 4s infinite;
   transform-origin: center;
-  animation: terminal-ring 1.8s ease-out infinite;
 }
 
-@keyframes seated-idle {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-0.35%); }
-}
-.seated-idle { animation: seated-idle 2.6s ease-in-out infinite; }
-
-@keyframes screen-flicker {
-  0%, 100% { filter: brightness(1); }
-  45%      { filter: brightness(1.12); }
-  60%      { filter: brightness(0.95); }
-}
-.screen-flicker { animation: screen-flicker 3.2s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .wire-pulse, .wire-shiver, .wire-idle, .terminal-ring, .seated-idle, .screen-flicker {
-    animation: none;
+@keyframes isle-bolt-rise {
+  0% {
+    transform: translateY(8px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-48px) translateX(4px);
+    opacity: 0;
   }
 }
 
-/* Fallback background when reduced motion */
-.fallback-bg {
-  background: radial-gradient(circle at 50% 50%, #1a1e2d 0%, #05080f 100%);
+.isle-bolt-particle {
+  animation: isle-bolt-rise 3.2s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-isle-blink,
+  .isle-bolt-particle,
+  .marquee-track {
+    animation: none !important;
+  }
 }
 
 *:focus-visible {
@@ -186,130 +109,110 @@ html[data-bulb='1'] #skills .skill-reveal {
   outline-offset: 2px;
 }
 
-
-/* Contact Banner */
-#contact .liquid-glass-card {
-  transition: all 0.6s ease !important;
-}
-html[data-story-stage="4"] #contact .liquid-glass-card {
-  border-color: rgba(34, 211, 238, 0.5) !important;
-  box-shadow: 0 0 60px -10px rgba(34, 211, 238, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.1) !important;
-}
-
-/* Revolving seamless blue light along banner borders */
-.border-beam {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  padding: 2px;
-  overflow: hidden;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-
-.border-beam::before,
-.border-beam::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 280%;
-  height: 280%;
-  transform: translate(-50%, -50%);
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg 315deg,
-    rgba(56, 189, 248, 0.25) 330deg,
-    rgba(56, 189, 248, 0.8) 345deg,
-    #38bdf8 355deg,
-    #e0f2fe 360deg
+/* Apple Liquid Glass optical surfaces */
+.liquid-glass,
+.liquid-glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(255, 255, 255, 0.12) 100%
   );
-  animation: border-beam-spin 4.5s linear infinite;
-  transform-origin: center;
+  backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.22),
+    0 24px 60px -16px rgba(0, 0, 0, 0.55);
 }
 
-/* Soft luminous bloom following the blue beam */
-.border-beam::before {
-  filter: blur(5px);
-  opacity: 0.9;
+.liquid-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(14, 18, 26, 0.34) 0%,
+    rgba(12, 16, 24, 0.22) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  backdrop-filter: blur(22px) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    0 24px 56px -18px rgba(0, 0, 0, 0.56);
 }
 
-@keyframes border-beam-spin {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
+.liquid-glass-pill {
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(18, 22, 32, 0.28) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  backdrop-filter: blur(24px) saturate(205%) brightness(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(205%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 36px -10px rgba(0, 0, 0, 0.55);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .border-beam::before,
-  .border-beam::after {
-    animation: none;
-  }
+.liquid-glass-pill:hover {
+  border-color: rgba(255, 255, 255, 0.46);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 42px -10px rgba(0, 0, 0, 0.65);
 }
 
-
-@keyframes fade-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* PDF TextLayer for high-fidelity text selection & search */
-.textLayer {
-  position: absolute;
-  text-align: initial;
-  inset: 0;
+.liquid-glass-sheen {
+  position: relative;
   overflow: hidden;
-  opacity: 1;
-  line-height: 1;
-  text-size-adjust: none;
-  forced-color-adjust: none;
-  transform-origin: 0 0;
-  z-index: 2;
-  pointer-events: auto;
-  user-select: text;
-  -webkit-user-select: text;
 }
 
-.textLayer :is(span, br) {
-  color: transparent;
+.liquid-glass-sheen::before {
+  content: '';
   position: absolute;
-  white-space: pre;
-  cursor: text;
-  transform-origin: 0% 0%;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 60% at 50% -10%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 68%
+  );
 }
 
-.textLayer ::selection {
-  background: rgba(59, 130, 246, 0.4);
-  color: transparent;
+/* Mobile GPU optimization: 11px blur takes ~4x fewer texture taps than 24px while keeping Liquid Glass clarity */
+@media (max-width: 768px) {
+  .liquid-glass,
+  .liquid-glass-card {
+    backdrop-filter: blur(11px) saturate(160%);
+    -webkit-backdrop-filter: blur(11px) saturate(160%);
+  }
+
+  .liquid-glass-dark {
+    backdrop-filter: blur(11px) saturate(155%);
+    -webkit-backdrop-filter: blur(11px) saturate(155%);
+  }
+
+  .liquid-glass-pill {
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+  }
 }
 
-/* Search Highlights */
-.pdf-search-match {
-  background-color: rgba(245, 165, 36, 0.45);
-  border-radius: 2px;
-  color: transparent !important;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
 }
-
-.pdf-search-match.active-match {
-  background-color: rgba(34, 211, 238, 0.8) !important;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9), 0 0 2px #fff;
-}
-
-
