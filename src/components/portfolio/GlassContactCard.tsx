@@ -267,7 +267,7 @@ export const GlassContactCard: React.FC<GlassContactCardProps> = ({
                   </svg>
                 </a>
                 <a
-                  href="https://in.linkedin.com/in/umme-habiba-8bb2ab253"
+                  href="https://www.linkedin.com/in/amil-lal-6998b4199/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
